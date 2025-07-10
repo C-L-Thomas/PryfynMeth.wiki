@@ -6,6 +6,29 @@ PryfynMeth can handle output files from Nanopore's modkit tool, and the whole ge
 
 # Installation
 
+Download the Repository:
+
+```bash
+git clone https://github.com/C-L-Thomas/PryfynMeth.git
+```
+
+Install:
+
+```bash
+pip install .
+```
+
+Test the Installation:
+
+```bash
+python PryfynMeth/pryfynmeth/binomial.py \
+  -meta PryfynMeth/test_data/binomial/metadata.txt \
+  -platform illu \
+  -i PryfynMeth/test_data/binomial/input_dir \
+  -o test
+```
+
+
 # Preprocessing
 
 When studying DNA methylation, one may want to reduce the number of input sites for differential methylation analysis to improve the statistical power of the differential analysis. Reducing the number of tests (input sites / rows) lessens the penalty incurred by corrections for multiple comparisons, thereby increasing the chance of detecting truly differentially methylated sites. In insect species, where large portions of the genome are never methylated, a good way of doing this is by using a binomial test to determine whether the site methylated to remove sites that are never methylated from the differential analysis. For example, in some Nasonia vitripennis studies, this can reduce the
