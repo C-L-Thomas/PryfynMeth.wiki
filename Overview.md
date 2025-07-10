@@ -1,0 +1,2 @@
+PryfynMeth is a set of scripts that are designed to streamline the steps between methylation read alignment and differential methylation analysis in invertebrate systems. Invertebrate methylation data is handled differently than mammalian methylation data because of the lower levels of methylation observed. The main features of the PryfynMeth pipeline are to prepare the files for a binomial test, performing the binomial test, filtering the results based on coverage and methylation status, and getting the files into the correct format for differential methylation analysis. 
+
