@@ -43,7 +43,7 @@ Using the Bismark `coverage2cytosine` command outlined in the Snakemake above, y
 - **Stranded data** has the `+` and `-` strands as separate entities.
 - **Destranded data** merges strands. For CpGs, destranding might be preferable, especially with low coverage.
 
-### 🧪 Example: Stranded vs Destranded
+### Example: Stranded vs Destranded
 
 | **Chr** | **Start** | **Strand** | **Methylation Fraction** | **Type**     |
 |--------|------------|-------------|---------------------------|----------------|
@@ -51,14 +51,14 @@ Using the Bismark `coverage2cytosine` command outlined in the Snakemake above, y
 | Chr1   | 102        | -           | 11/15                     | Stranded       |
 | Chr1   | 101        | *           | 19/24                     | Destranded     |
 
-> ⚠️ If filtering on coverage (e.g., coverage < 10), you may discard useful strand data (e.g., 8/9 becomes 0/0). Destranding helps preserve meaningful information in such cases.
+>  If filtering on coverage (e.g., coverage < 10), you may discard useful strand data (e.g., 8/9 becomes 0/0). Destranding helps preserve meaningful information in such cases.
 
-### 📂 Input File Types
+### Input File Types
 
 - **Stranded**: Output from `bismark_methylation_extractor` with the `--report` flag (ends in `*report.txt`). Used directly in `binomial.py`.
-- **Destranded**: Output from `coverage2cytosine` with `--merge_CpGs`, typically `*.cov` files. Needs reformatting.
+- **Destranded**: Output from `coverage2cytosine` with `--merge_CpGs`, typically `*.cov` files. 
 
-### 🚀 Run the Preprocessing Script
+### Run the Preprocessing Script
 
 ```bash
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded / destranded --output_type all, coverage or shared #OPTION_DEPENDENT:template_cov_file.cov
@@ -71,19 +71,18 @@ python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type strand
 - `-type` — `stranded` or `destranded`.
 - `-output_type` — One of: `all`, `coverage`, or `shared`.
 
-> 🧠 For **destranded**, a "template" cov file is needed (see below).
+>  For **destranded**, a "template" cov file is needed (see below).
 
 ---
 
-### 🔬 `bisulphite_preprocessing.py` with Stranded Data
+### `bisulphite_preprocessing.py` with Stranded Data
 
-Keep all rows:
+The following will retain every row for stranded methylation data. This approach will ensure each sample is treated the same in FDR:
 
 ```bash
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded --output_type all
 ```
-
-Keep only rows with coverage in ≥1 sample:
+The following will retain every row that has coverage in at least 1 sample for stranded methylation data. This approach will ensure each sample is treated the same in FDR, but will minimise the number of rows (potentially not by much):
 
 ```bash
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded --output_type shared
@@ -91,15 +90,15 @@ python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type strand
 
 ---
 
-### 🔬 `bisulphite_preprocessing.py` with Destranded Data
+###  `bisulphite_preprocessing.py` with Destranded Data
 
-Keep all rows (template cov file required):
+The following will retain every row for stranded methylation data. This approach will ensure each sample is treated the same in FDR. Note that a template cov file is needed to be added:
 
 ```bash
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destranded --output_type all template_cov_file.cov
 ```
 
-#### 🛠️ Generate Template Cov File
+To generate the template cov file, you will need to rerun coverage2cytosine, artificially creating coverage at each genomic CpG. Take any of your CpG report.txt files and run this:
 
 ```bash
 awk '$6 == "CG" { print $1, $2, $3, 10, 10, $6, $7 }' OFS="\t" file.CpG_report.txt > fake_CpG_report.txt
@@ -111,15 +110,13 @@ awk '$6 == "CG" { print $1, $2, $3, 10, 10, $6, $7 }' OFS="\t" file.CpG_report.t
 cut -f1-3 master_cpg.cov.CpG_report.merged_CpG_evidence.cov > template_cov_file.cov
 ```
 
----
-
-Keep only rows with coverage in ≥1 sample:
+The following will retain every row that has coverage in at least 1 sample for stranded methylation data. This approach will ensure each sample is treated the same in FDR, but will minimise the number of rows (potentially not by much):
 
 ```bash
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destranded --output_type shared
 ```
 
-Keep only rows with coverage in *every* sample:
+The following will only keep rows with coverage in each individual sample. This approach will result in each sample being treated differently with FDR, but will reduce the number of tests:
 
 ```bash
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destranded --output_type coverage
