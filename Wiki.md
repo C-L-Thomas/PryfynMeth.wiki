@@ -43,7 +43,7 @@ Using the Bismark `coverage2cytosine` command outlined in the Snakemake above, y
 - **Stranded data** has the `+` and `-` strands as separate entities.
 - **Destranded data** merges strands. For CpGs, destranding might be preferable, especially with low coverage.
 
-### Example: Stranded vs Destranded
+Example: Stranded vs Destranded
 
 | **Chr** | **Start** | **Strand** | **Methylation Fraction** | **Type**     |
 |--------|------------|-------------|---------------------------|----------------|
@@ -64,7 +64,7 @@ Using the Bismark `coverage2cytosine` command outlined in the Snakemake above, y
 python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded / destranded --output_type all, coverage or shared #OPTION_DEPENDENT:template_cov_file.cov
 ```
 
-#### Arguements:
+Arguements:
 
 - `-i` — Input folder: cov or report files.
 - `-o` — Output folder: reformatted files to be used by `binomial.py`.
@@ -135,7 +135,7 @@ The PryfynMeth pipeline can handle **Nanopore files** that have been processed t
 python pryfynmeth/nanopore_preprocessing.py -i Input/ -ref cpgs.bed -reduce
 ```
 
-#### Arguments:
+Arguments:
 
 - `-i` — Input folder: BED output from modkit.
 - `-ref` — Reference BED file (from modkit’s `motif` command, see below).
@@ -170,7 +170,7 @@ python pryfynmeth/nanopore_preprocessing.py -i Input/ -ref cg_motifs.bed -reduce
 
 ---
 
-### 🧪 Postprocessing with `nanopore_adjust.py`
+### Postprocessing with `nanopore_adjust.py`
 
 Once preprocessing is complete, you will need to use the `nanopore_adjust.py` command. For an unknown reason (I have contacted ONT), modkit files come out 1 position out of sync for + strand bases, and the start and end position is the wrong way around for - strand bases. The nanopore_adjust.py command fixes this before the binomial test:
 
