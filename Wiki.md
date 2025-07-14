@@ -199,7 +199,7 @@ Arguments:
 - `-o` — Output Directory to be created
 
 
-##Filtering & Sorting
+## Filtering & Sorting
 
 Once you have run the binomial command, the pipeline becomes the same for all input types
 
