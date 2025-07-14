@@ -182,3 +182,24 @@ python pryfynmeth/nanopore_adjust.py -i Input/
 ```
 
 - `-i` — Input folder (output from Nanopore_Prepare)
+
+## Binomial Test
+
+Perhaps the most important part of this pipeline is performing the binomial test. This uses the same input command for all file types.
+
+```bash
+python pryfynmeth/binomial.py -meta metadata.txt -platform nano/illu -i Input_dir -o Binmial_output
+```
+
+Arguments:
+
+- `-meta` — An input metadata file that reads the fail rate of calling methylation
+- `-platform` — nano for Nanopore, illu for Illumina (WGBS)
+- `-i` — Input file. This is created either from the Nanopore or Bisulphite pipelines outlined above
+- `-o` — Output Directory to be created
+
+
+##Filtering & Sorting
+
+Once you have run the binomial command, the pipeline becomes the same for all input types
+
