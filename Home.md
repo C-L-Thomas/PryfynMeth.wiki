@@ -213,3 +213,17 @@ python filter.py  -i Binomial_Results/ -f filtered_folder -m methylated_folder -
 - `-m` — An output folder that only prints the methylated files (those that have a FDR < 0.05) for each individual sample
 - `-s` — An output folder that prints all sites that are methylated in at least 1 sample. Sites which don't pass the binomial / coverage threshold will have methylated reads and coverage as 0 for these files
 - `revert` - An output folder which will be the same as -s, with the caveat that 0 values are reverted back to their pre-filtering level. This is explained further below
+
+### Revert Option
+
+The revert option takes the output of -s and reverts values which have failed the binomial (and consequentialy become 0 for methylated and coverage) and reverts them back to their pre filtering stage. The logic of this is that whilst it is beneficial to reduce the number of inputs for differential analyses (as performed by -s) to lessen the effect of multiple testing, by keeping values as 0 you will artificially be increasing the difference between samples and consequentially increase the number of differentially methylated sites. This example has threshold set at 10: 
+
+| Input  | Default | -revert |
+| ------------- | ------------- | -|
+| 1 / 9 (fail FDR) | 0/0  | 0/0 |
+| 1/20 (fail FDR)  | 0/0  | 1/20 |
+| 2/20 (pass FDR)  | 2/20  | 2/20 |
+
+Whilst 1/20 vs 2/20 may not produce a differentially methylated site, 0/20 vs 2/20 may. The revert option would take the 0/0 site (which failed FDR) and revert it back to 2/20, making for more stringent differential methylation analysis. 
+
+I find it easiest to run all options (filtered, methylated, subset and revert), which allows you to inspect how many sites proceed for each option, before making a decision for the next step.
