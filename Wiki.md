@@ -201,5 +201,15 @@ Arguments:
 
 ## Filtering & Sorting
 
-Once you have run the binomial command, the pipeline becomes the same for all input types
+Once you have run the binomial command, the pipeline becomes the same for all input types. The filtering command 
 
+```bash
+python filter.py  -i Binomial_Results/ -f filtered_folder -m methylated_folder -s shared_folder -threshold 10 -revert
+```
+
+- `-i` — Input file. This is created from the binomial step
+- `-threshold` - The threshold for coverage. Anything below this value will change methylated C's and total reads to 0. It will also change the FDR value to 1.0. Note this can be changed to 0 if a threshold isn't required.
+- `-f` — The output folder changing the binomial output according to the threshold value
+- `-m` — An output folder that only prints the methylated files (those that have a FDR < 0.05) for each individual sample
+- `-s` — An output folder that prints all sites that are methylated in at least 1 sample. Sites which don't pass the binomial / coverage threshold will have methylated reads and coverage as 0 for these files
+- `revert` - An output folder which will be the same as -s, with the caveat that 0 values are reverted back to their pre-filtering level. This is explained further below
