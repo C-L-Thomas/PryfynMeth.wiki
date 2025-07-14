@@ -17,6 +17,7 @@ git clone https://github.com/C-L-Thomas/PryfynMeth.git
 Install:
 
 ```bash
+cd PryfynMeth
 pip install .
 ```
 
