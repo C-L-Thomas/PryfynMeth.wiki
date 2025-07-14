@@ -6,7 +6,7 @@ You may wish to combine all reads that share a particular phenotype to observe s
 Run the preprocessing:
 
 ```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded / destranded --output_type all, coverage or shared 
+python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded / destranded --output_type all 
 ```
 
 NOTE: Details, arguements and variations can be found on the home wiki page
