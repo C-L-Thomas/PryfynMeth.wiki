@@ -183,7 +183,7 @@ python pryfynmeth/nanopore_adjust.py -i Input/
 
 - `-i` — Input folder (output from Nanopore_Prepare)
 
-## Binomial Test
+# Binomial Test
 
 Perhaps the most important part of this pipeline is performing the binomial test. This uses the same input command for all file types. The metadata false discovery rate (lambda) can be determined by aligning the reads to a lambda genome and determining the percentage of calls that are read as methylated.
 
@@ -199,7 +199,7 @@ Arguments:
 - `-o` — Output Directory to be created
 
 
-## Filtering & Sorting
+# Filtering & Sorting
 
 Once you have run the binomial command, the pipeline becomes the same for all input types. The filtering command 
 
