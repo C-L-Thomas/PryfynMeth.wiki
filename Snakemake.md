@@ -10,36 +10,34 @@ rule preprocess_nanopore:
         input_dir = config["input_dir"],
         ref = config["reference_bed"]
     output:
-        touch("preprocess_complete.txt")
+        directory("Methylation_Data")
     shell:
         """
         python /PryfynMeth/pryfynmeth/nanopore_preprocessing.py -i {input.input_dir} -ref {input.ref}
-        touch {output}
         """
 
 # Rule 2: Adjust methylation data
 rule adjust_methylation:
     input:
-        "preprocess_complete.txt"
+        "Methylation_Data"
     output:
-        touch("adjustment_complete.txt")
+        directory("adjusted_output")
     shell:
         """
-        python /PryfynMeth/pryfynmeth/nanopore_adjust.py -i Methylation_Data/
-        touch {output}
+        python /PryfynMeth/pryfynmeth/nanopore_adjust.py -i {input} 
         """
 
 # Rule 3: Run binomial analysis
 rule run_binomial:
     input:
-        "adjustment_complete.txt"
+        "adjusted_output"
     output:
         directory("Combined_Binomial")
     params:
         meta = config["metadata"]
     shell:
         """
-        python /PryfynMeth/pryfynmeth/binomial.py -meta {params.meta} -platform nano -i adjusted_output -o {output}
+        python /PryfynMeth/pryfynmeth/binomial.py -meta {params.meta} -platform nano -i {input} -o {output}
         """
 
 # Rule 4: Filter results
@@ -60,7 +58,7 @@ rule prepare_dss:
     input:
         "shared_folder"
     output:
-        "same_rows/"
+        directory("same_rows")
     shell:
         """
         python /PryfynMeth/pryfynmeth/dss_prepare.py -i {input} -o {output}
