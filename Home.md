@@ -228,7 +228,7 @@ Whilst 1/20 vs 2/20 may not produce a differentially methylated site, 0/20 vs 2/
 
 I find it easiest to run all options (filtered, methylated, subset and revert), which allows you to inspect how many sites proceed for each option, before making a decision for the next step.
 
-## Convert Files for Differential analyses
+# Convert Files for Differential analyses
 
 Once your files have been created, the file step in a standard workflow is to convert them to a format suitable for differential methylation analysis. The only tool that PryfynMeth has currently been adapted to is DSS, but if you have a an alternative package you'd like to use please get in contact.
 
