@@ -25,7 +25,7 @@ python PryfynMeth/pryfynmeth/binomial.py -meta metadata.txt -platform illu -i co
 python PryfynMeth/pryfynmeth/filter.py  -i Combined_Binomial/ -f filtered_folder -m methylated_folder -s shared_folder -threshold 10
 ```
 
-#Condition mean
+# Condition mean
 
 condition_cpg_mean.py takes an input [metadata](https://github.com/C-L-Thomas/PryfynMeth/blob/main/Condition_Summaries/Condition_Metadata.txt) file with your sample conditions, and gives a mean (and SE) for each sites methylation. The output is a file with each CpG with each conditions mean and SE. It is advised the -f folder from filter.py is used as the input.
 
