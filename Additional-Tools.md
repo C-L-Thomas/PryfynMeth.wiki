@@ -37,6 +37,7 @@ python3 pryfynmeth/condition_cpg_mean.py -i input_folder -meta condition_metadat
 
 To generate a PCA of your outputs, you can run the following command:
 
+```
 python pca2.py \
   -i Input_Folder \
   --glob "*.txt" \
@@ -48,6 +49,7 @@ python pca2.py \
   --metadata-sample-col sample \
   --metadata-condition-col condition \
   --annotate-samples
+```
 
 `-i` - Input folder (eg. Input for your Differential Methylation)
 
@@ -55,7 +57,7 @@ python pca2.py \
 
 `--scale ` - 
 
-`-metadata` - metadata file (example [here](https://github.com/C-L-Thomas/PryfynMeth/blob/main/Condition_Summaries/combine_metadata.txt))
+`-metadata` - metadata file (example [here](https://github.com/C-L-Thomas/PryfynMeth/blob/main/supplementary/PCA_metadata.txt))
 
 `-metadata-delimiter` - Metadata Separation Type
 
