@@ -43,26 +43,9 @@ Binomial tests are commonly used in insect methylation studies. However, slight 
 
 To determine whether an individual site is methylated in whole genome methylation sequencing, it's common practice to assess if the observed methylation level is significantly higher than what would be expected by chance. This is typically done by comparing the observed methylation proportion to a statistical threshold, often using a binomial test. In whole genome bisulphite sequencing and Nanopore sequencing, this threshold is determined by the percentage methylation found in lambda spiked DNA. To identify methylated sites, you can use the `binomial.py` command. 
 
-
-
 # Filtering & Sorting
 
-Once you have run the binomial command, the pipeline becomes the same for all input types. The filtering command 
-
-```bash
-python filter.py  -i Binomial_Results/ -f filtered_folder -m methylated_folder -s shared_folder -threshold 10 -revert
-```
-
-- `-i` — Input file. This is created from the binomial step
-- `-threshold` - The threshold for coverage. Anything below this value will change methylated C's and total reads to 0. It will also change the FDR value to 1.0. Note this can be changed to 0 if a threshold isn't required.
-- `-f` — The output folder changing the binomial output according to the threshold value
-- `-m` — An output folder that only prints the methylated files (those that have a FDR < 0.05) for each individual sample
-- `-s` — An output folder that prints all sites that are methylated in at least 1 sample. Sites which don't pass the binomial / coverage threshold will have methylated reads and coverage as 0 for these files
-- `revert` - An output folder which will be the same as -s, with the caveat that 0 values are reverted back to their pre-filtering level. This is explained further below
-
-### Revert Option
-
-The revert option takes the output of -s and reverts values which have failed the binomial (and consequentialy become 0 for methylated and coverage) and reverts them back to their pre filtering stage. The logic of this is that whilst it is beneficial to reduce the number of inputs for differential analyses (as performed by -s) to lessen the effect of multiple testing, by keeping values as 0 you will artificially be increasing the difference between samples and consequentially increase the number of differentially methylated sites. This example has threshold set at 10: 
+Once the binomial command has been performed, you can filter based on your desired coverage, and generate output folders which possess your full binomial results (with coverage applied), a folder of sites which are methylated for each site, and a folder for sites which will be filtered for sites which are methylated in at least one sample. We also add the option to revert the shared sites back to their pre coverage levels to prevent downstream methylation analyses from being inflated (and artificially increasing the number of differentially methylated sites). An explanation of this revert function is below. This example has threshold set at 10: 
 
 | Input  | Default | -revert |
 | ------------- | ------------- | -|
@@ -72,5 +55,6 @@ The revert option takes the output of -s and reverts values which have failed th
 
 Whilst 1/20 vs 2/20 may not produce a differentially methylated site, 0/20 vs 2/20 may. The revert option would take the 0/0 site (which failed FDR) and revert it back to 2/20, making for more stringent differential methylation analysis. 
 
-I find it easiest to run all options (filtered, methylated, subset and revert), which allows you to inspect how many sites proceed for each option, before making a decision for the next step.
+# Formatting for Differential Methylation
 
+We have the dss_prepare.py command to make any of the output files from the filter step compatible with the DSS differential methylation tool. Further tools will be added in future.
