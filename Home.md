@@ -38,82 +38,11 @@ When studying DNA methylation, one may want to reduce the number of input sites 
 
 Binomial tests are commonly used in insect methylation studies. However, slight variations to their pipelines can result in differences in the differential result. I wanted to develop a tool that would allow people to easily run many variations of the pipeline flow, so they could determine how each of these variants impact their results. The preprocessing steps are designed to get Nanopore and whole genome bisulphite sequencing files to the point where they are ready for a binomial test. In addition, there are some additional quirks to the different types of input files that need to be ironed out to (explained in the sections below). 
 
-## Whole Genome Bisulphite Sequencing Preprocessing
-
-- **Destranded data** merges strands. For CpGs, destranding might be preferable, especially with low coverage.
-
-
-
-### Input File Types
-
-- **Stranded**: Output from `bismark_methylation_extractor` with the `--report` flag (ends in `*report.txt`). Used directly in `binomial.py`.
-- **Destranded**: Output from `coverage2cytosine` with `--merge_CpGs`, typically `*.cov` files. 
-
-### Run the Preprocessing Script
-
-```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded / destranded --output_type all, coverage or shared #OPTION_DEPENDENT:template_cov_file.cov
-```
-
-Arguements:
-
-- `-i` — Input folder: cov or report files.
-- `-o` — Output folder: reformatted files to be used by `binomial.py`.
-- `-type` — `stranded` or `destranded`.
-- `-output_type` — One of: `all`, `coverage`, or `shared`.
-
->  For **destranded**, a "template" cov file is needed (see below).
-
----
-
-
-###  `bisulphite_preprocessing.py` with Destranded Data
-
-The following will retain every row for stranded methylation data. This approach will ensure each sample is treated the same in FDR. Note that a template cov file is needed to be added:
-
-```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destranded --output_type all template_cov_file.cov
-```
-
-To generate the template cov file, you will need to rerun coverage2cytosine, artificially creating coverage at each genomic CpG. Take any of your CpG report.txt files and run this:
-
-```bash
-awk '$6 == "CG" { print $1, $2, $3, 10, 10, $6, $7 }' OFS="\t" file.CpG_report.txt > fake_CpG_report.txt
-
-/Bismark-0.24.2/coverage2cytosine \
-  -o master_cpg.cov --merge_CpGs \
-  --genome_folder /path_to_genome/  fake_CpG_report.txt 
-
-cut -f1-3 master_cpg.cov.CpG_report.merged_CpG_evidence.cov > template_cov_file.cov
-```
-
-The following will retain every row that has coverage in at least 1 sample for stranded methylation data. This approach will ensure each sample is treated the same in FDR, but will minimise the number of rows (potentially not by much):
-
-```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destranded --output_type shared
-```
-
-The following will only keep rows with coverage in each individual sample. This approach will result in each sample being treated differently with FDR, but will reduce the number of tests:
-
-```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destranded --output_type coverage
-```
-
 
 # Binomial Test
 
-Perhaps the most important part of this pipeline is performing the binomial test. This uses the same input command for all file types. The metadata false discovery rate (lambda) can be determined by aligning the reads to a lambda genome and determining the percentage of calls that are read as methylated.
+To determine whether an individual site is methylated in whole genome methylation sequencing, it's common practice to assess if the observed methylation level is significantly higher than what would be expected by chance. This is typically done by comparing the observed methylation proportion to a statistical threshold, often using a binomial test. In whole genome bisulphite sequencing and Nanopore sequencing, this threshold is determined by the percentage methylation found in lambda spiked DNA. To identify methylated sites, you can use the `binomial.py` command. 
 
-```bash
-python pryfynmeth/binomial.py -meta metadata.txt -platform nano/illu -i Input_dir -o Binomial_output
-```
-
-Arguments:
-
-- `-meta` — An input metadata file that reads the fail rate of calling methylation. An example metadata file can be found [here](https://github.com/C-L-Thomas/PryfynMeth/blob/main/Nanopore_WorkFlow/Example_Nanopore_Metadata.txt)
-- `-platform` — nano for Nanopore, illu for Illumina (WGBS)
-- `-i` — Input file. This is created either from the Nanopore or Bisulphite pipelines outlined above
-- `-o` — Output Directory to be created
 
 
 # Filtering & Sorting
