@@ -100,63 +100,6 @@ python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type destra
 ```
 
 
-## Nanopore Preprocessing
-
-The PryfynMeth pipeline can handle **Nanopore files** that have been processed through the **modkit basecaller**. An example workflow script is available [here](https://github.com/C-L-Thomas/PryfynMeth/blob/main/Nanopore_WorkFlow/Example_Workflow.sh). These output files will contain a mixture of **hydroxymethylation and methylation** calls, and will include only sites with coverage. Like whole-genome bisulphite sequencing, you can choose how to handle genomic CpGs:
-
-- **All genomic CpGs** – ensures uniform multiple testing across samples.
-- **CpGs with coverage in ≥1 sample** – reduces total tests, still equalizes FDR across samples.
-- **CpGs with coverage per sample** – allows maximum reduction in tests, but treats samples differently in FDR correction.
-
-```bash
-python pryfynmeth/nanopore_preprocessing.py -i Input/ -ref cpgs.bed -reduce
-```
-
-Arguments:
-
-- `-i` — Input folder: BED output from modkit.
-- `-ref` — Reference BED file (from modkit’s `motif` command, see below).
-- `-reduce` — Keeps the same number of rows across all samples, but removes sites that never have coverage.
-
----
-
-If you wish to run samples and only retain their individual coverages, the modkit output beds already do this. So to split hydroxymethylation and methylation you only need to run:
-
-
-```bash
-python pryfynmeth/nanopore_preprocessing.py -i Input/
-```
-
-If you wish to include all genomic sites or sites that have coverage in at least one sample, you will first need to create a reference bed file with all possible cpgs:
-
-```bash
-modkit motif bed reference.fasta CG 0 1> cg_motifs.bed
-```
-
-After creating this file, you can then run the following command to get files that span every CpG:
-
-```bash
-python pryfynmeth/nanopore_preprocessing.py -i Input/ -ref cg_motifs.bed
-```
-
-If instead you wish to only have CpGs that have coverage in at least one sample, run the following command:
-
-```bash
-python pryfynmeth/nanopore_preprocessing.py -i Input/ -ref cg_motifs.bed -reduce
-```
-
----
-
-### Postprocessing with `nanopore_adjust.py`
-
-Once preprocessing is complete, you will need to use the `nanopore_adjust.py` command. For an unknown reason (I have contacted ONT), modkit files come out 1 position out of sync for + strand bases, and the start and end position is the wrong way around for - strand bases. The nanopore_adjust.py command fixes this before the binomial test:
-
-```bash
-python pryfynmeth/nanopore_adjust.py -i Input/
-```
-
-- `-i` — Input folder (output from Nanopore_Prepare)
-
 # Binomial Test
 
 Perhaps the most important part of this pipeline is performing the binomial test. This uses the same input command for all file types. The metadata false discovery rate (lambda) can be determined by aligning the reads to a lambda genome and determining the percentage of calls that are read as methylated.
