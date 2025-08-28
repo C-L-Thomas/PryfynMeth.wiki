@@ -39,22 +39,10 @@ When studying DNA methylation, one may want to reduce the number of input sites 
 Binomial tests are commonly used in insect methylation studies. However, slight variations to their pipelines can result in differences in the differential result. I wanted to develop a tool that would allow people to easily run many variations of the pipeline flow, so they could determine how each of these variants impact their results. The preprocessing steps are designed to get Nanopore and whole genome bisulphite sequencing files to the point where they are ready for a binomial test. In addition, there are some additional quirks to the different types of input files that need to be ironed out to (explained in the sections below). 
 
 ## Whole Genome Bisulphite Sequencing Preprocessing
-Whole genome bisulphite sequencing files are frequently generated with Illumina sequencing. The PryfynMeth pipeline can handle file types output from the **Bismark Bisulfite Read Mapper and Methylation Caller** pipeline. An example Snakemake of the pipeline can be seen [here](https://github.com/C-L-Thomas/PryfynMeth/blob/main/Bisulphite_Data/snakefile).
 
-Using the Bismark `coverage2cytosine` command outlined in the Snakemake above, you can generate either **stranded** or **destranded** data:
-
-- **Stranded data** has the `+` and `-` strands as separate entities.
 - **Destranded data** merges strands. For CpGs, destranding might be preferable, especially with low coverage.
 
-Example: Stranded vs Destranded
 
-| **Chr** | **Start** | **Strand** | **Methylation Fraction** | **Type**     |
-|--------|------------|-------------|---------------------------|----------------|
-| Chr1   | 101        | +           | 8/9                       | Stranded       |
-| Chr1   | 102        | -           | 11/15                     | Stranded       |
-| Chr1   | 101        | *           | 19/24                     | Destranded     |
-
->  If filtering on coverage (e.g., coverage < 10), you may discard useful strand data (e.g., 8/9 becomes 0/0). Destranding helps preserve meaningful information in such cases.
 
 ### Input File Types
 
@@ -78,20 +66,6 @@ Arguements:
 
 ---
 
-### `bisulphite_preprocessing.py` with Stranded Data
-
-The following will retain every row for stranded methylation data. This approach will ensure each sample is treated the same in FDR:
-
-```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded --output_type all
-```
-The following will retain every row that has coverage in at least 1 sample for stranded methylation data. This approach will ensure each sample is treated the same in FDR, but will minimise the number of rows (potentially not by much):
-
-```bash
-python pryfynmeth/bisulphite_preprocessing.py -i Input -o all_Input -type stranded --output_type shared
-```
-
----
 
 ###  `bisulphite_preprocessing.py` with Destranded Data
 
