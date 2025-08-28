@@ -32,37 +32,3 @@ condition_cpg_mean.py takes an input [metadata](https://github.com/C-L-Thomas/Pr
 ```
 python3 pryfynmeth/condition_cpg_mean.py -i input_folder -meta condition_metadata.txt -o filename.tsv -g gene_info.txt
 ```
-
-# PCA
-
-To generate a PCA of your outputs, you can run the following command:
-
-```
-python pca2.py \
-  -i Input_Folder \
-  --glob "*.txt" \
-  --scale \
-  --min-samples 3 \
-  --impute mean \
-  --metadata metadata.txt \
-  --metadata-delimiter "\t" \
-  --metadata-sample-col sample \
-  --metadata-condition-col condition \
-  --annotate-samples
-```
-
-`-i` - Input folder (eg. Input for your Differential Methylation)
-
-`--glob` - Suffix of input file types
-
-`--scale ` - 
-
-`-metadata` - metadata file (example [here](https://github.com/C-L-Thomas/PryfynMeth/blob/main/supplementary/PCA_metadata.txt))
-
-`-metadata-delimiter` - Metadata Separation Type
-
-`--metadata-sample-col` - Input file column name within metadata table
-
-`--metadata-condition-col` - Condition column name within metadata table
-
-`--annotate-samples` - Option to Annotate Each PCA plot
