@@ -58,3 +58,8 @@ Whilst 1/20 vs 2/20 may not produce a differentially methylated site, 0/20 vs 2/
 # Formatting for Differential Methylation
 
 We have the dss_prepare.py command to make any of the output files from the filter step compatible with the DSS differential methylation tool. Further tools will be added in future.
+
+# Example Decision Tree
+To illustrate how the decisions in the preprocessing and filtering steps can have an influence on the output number of differentially methylated sites, we use the example below comparing differential methylation in Nasonia.
+
+![](https://github.com/C-L-Thomas/PryfynMeth/blob/main/supplementary/Example_Decision_Tree.png)
